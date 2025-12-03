@@ -12,15 +12,14 @@ import { AddProductPage, AdminOrdersPage, CartPage, CheckoutPage, ForgotPassword
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-
 function App() {
-
   const isAuthChecked=useSelector(selectIsAuthChecked)
   const loggedInUser=useSelector(selectLoggedInUser)
 
 
   useAuthCheck();
   useFetchLoggedInUserDetails(loggedInUser);
+
 
 
   const routes = createBrowserRouter(
@@ -63,8 +62,6 @@ function App() {
       </>
     )
   )
-
-  
   return isAuthChecked ? <RouterProvider router={routes}/> : "";
 }
 
